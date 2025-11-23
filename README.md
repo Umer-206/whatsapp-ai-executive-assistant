@@ -1,11 +1,54 @@
-# WhatsApp AI Executive Assistant
+<p align="center">
+  <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" width="80">
+</p>
 
-A WhatsApp chatbot powered by Groq (llama-3.1-8b-instant) + LangChain.  
-The bot acts as a personal AI executive assistant that can schedule meetings, send emails, and remember past conversations using persistent SQLite memory.
+<h1 align="center">🤖 WhatsApp AI Executive Assistant</h1>
+<p align="center">AI-powered WhatsApp chatbot built using Groq Llama-3.1-8B + LangChain — acts as a personal executive assistant with memory, scheduling & email automation.</p>
 
--------------------------------------------------------------
+---
 
-## Project Structure
+## 📌 About This Project
+This AI-powered WhatsApp Assistant functions like a personal executive assistant.  
+It can:
+
+- Schedule meetings  
+- Send emails  
+- Remember past conversations  
+- Run LangChain tools  
+- Use Groq's ultra-fast Llama-3.1-8B model  
+- Store long-term memory in SQLite  
+
+Perfect for business automation, personal workflow automation, and AI-driven productivity.
+
+---
+
+## 🧠 Features
+- 📱 WhatsApp Integration using Twilio  
+- 🧠 Persistent Memory (SQLite)  
+- 📅 Meeting Scheduler Tool  
+- 📧 Email Sending Tool  
+- ⚡ Groq Llama-3.1-8B Instant Model  
+- 🔗 LangChain Agent with Custom Tools  
+- 🔒 Environment-based secure configuration  
+- 🌐 ngrok tunneling for webhook testing  
+
+---
+
+## 🚀 Tech Stack / Tools Used
+
+![Python](https://img.shields.io/badge/Python-3670A0?logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?logo=chainlink&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq_AI-FF6F00?logo=googlecloud&logoColor=white)
+![Twilio](https://img.shields.io/badge/Twilio-FF0000?logo=twilio&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?logo=sqlite&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
+![ngrok](https://img.shields.io/badge/ngrok-1F1E37?logo=ngrok&logoColor=white)
+
+---
+
+## 📂 Project Structure
+
+```
 WhatsApp_AI_Executive_Assistan/
 ├── .venv/                    Virtual environment  
 ├── main.py                   Flask server (webhook handler)  
@@ -15,157 +58,187 @@ WhatsApp_AI_Executive_Assistan/
 ├── .env                      API keys (DO NOT COMMIT)  
 ├── chat_history.db           SQLite memory database  
 └── README.md                 Documentation  
+```
 
--------------------------------------------------------------
+---
 
-## 1. Install Dependencies
+## 🛠️ Installation
 
-Create and activate virtual environment:
+### Create and activate virtual environment:
 
-Windows:
-    python -m venv .venv
-    .venv\Scripts\activate
+#### Windows:
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
 
-Mac/Linux:
-    python -m venv .venv
-    source .venv/bin/activate
+#### Mac/Linux:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-Install packages:
-    pip install -r requirements.txt
+### Install packages:
+```bash
+pip install -r requirements.txt
+```
 
--------------------------------------------------------------
+---
 
-## 2. Configure API Keys
+## 🔐 Configure API Keys
 
-Create a `.env` file in the project root and add:
+Create a `.env` file:
 
-TWILIO_ACCOUNT_SID=your_twilio_sid_here  
-TWILIO_AUTH_TOKEN=your_twilio_token_here  
+```
+TWILIO_ACCOUNT_SID=your_twilio_sid_here
+TWILIO_AUTH_TOKEN=your_twilio_token_here
 
-# Groq Model Setup  
-GROQ_API_KEY=your_groq_api_key_here  
-MODEL_NAME=llama-3.1-8b-instant  
+GROQ_API_KEY=your_groq_api_key_here
+MODEL_NAME=llama-3.1-8b-instant
+```
 
-How to get Groq API Key:
-1. Go to https://console.groq.com  
-2. Click “API Keys”  
+### How to get Groq API Key:
+1. Visit https://console.groq.com  
+2. Click **API Keys**  
 3. Create a new key  
-4. Copy and paste it into `.env`
+4. Paste it into `.env`
 
--------------------------------------------------------------
+---
 
-## 3. Run the Server
+## ▶️ Run the Server
+```bash
+python main.py
+```
 
-Start the Python server:
-    python main.py
+Server runs at:  
+```
+http://localhost:5000
+```
 
-Server will run on:
-    http://localhost:5000
-Webhook URL:
-    /bot
+Webhook endpoint:  
+```
+/bot
+```
 
--------------------------------------------------------------
+---
 
-## 4. Expose Server Using ngrok
+## 🌐 Expose Localhost Using ngrok
+```bash
+ngrok http 5000
+```
 
-Start ngrok:
-    ngrok http 5000
+Copy the HTTPS URL and set it in Twilio webhook:
 
-Copy the HTTPS URL and set it as Twilio WhatsApp Webhook:
-    https://your-ngrok-url.ngrok.io/bot
+```
+https://your-ngrok-url.ngrok.io/bot
+```
 
--------------------------------------------------------------
+---
 
-## 5. Setup Twilio WhatsApp Sandbox
+## 📲 Setup Twilio WhatsApp Sandbox
 
-1. Go to https://www.twilio.com  
-2. Open Messaging → Try it out → WhatsApp  
-3. Join the sandbox using the given code  
-4. Set webhook to:
-   https://your-ngrok-url.ngrok.io/bot
+1. Visit https://www.twilio.com  
+2. Go to **Messaging → Try it out → WhatsApp**  
+3. Join the sandbox  
+4. Set webhook:
 
--------------------------------------------------------------
+```
+https://your-ngrok-url.ngrok.io/bot
+```
 
-## 6. How Memory Works (Important)
+---
 
-The bot identifies each user by their WhatsApp number:
-    session_id = whatsapp:+92300xxxxxxx
+## 🧠 How Memory Works
 
-Memory is stored in:
-    chat_history.db
+Each WhatsApp user has a session ID:
 
-Even after restarting the server, the bot remembers past conversations.
+```
+whatsapp:+92300xxxxxxx
+```
 
--------------------------------------------------------------
+Memory is stored in the database:
 
-## 7. Testing
+```
+chat_history.db
+```
 
-Test Memory:
-1. Send: “My secret code is Blue-Owl”
-2. Stop server
-3. Start server again
-4. Send: “What is my secret code?”
-Expected: “Blue-Owl”
+Even after restarting the server, the bot **remembers previous conversations**.
 
-Test Tools:
-1. “Schedule a meeting with Ali on Monday at 2 PM”
-2. “Send an email to hr@company.com saying I will be late.”
+---
 
--------------------------------------------------------------
+## 🧪 Testing
 
-## 8. Requirements
+### ✔ Memory Test:
+1. Send: `My secret code is Blue-Owl`  
+2. Stop the server  
+3. Start the server again  
+4. Send: `What is my secret code?`  
 
-- Python 3.11+
-- Groq API key
-- Twilio WhatsApp Sandbox
-- ngrok
+**Expected:** `Blue-Owl`
 
--------------------------------------------------------------
+---
 
-## 9. Features
+### ✔ Tools Test:
+- “Schedule a meeting with Ali on Monday at 2 PM”  
+- “Send an email to hr@company.com saying I will be late.”  
 
-- WhatsApp Integration  
-- Persistent Memory (SQLite)  
-- Meeting Scheduler Tool  
-- Email Sending Tool  
-- Groq Llama 3.1 Model  
-- LangChain Agent with Tools  
+---
 
--------------------------------------------------------------
+## 📦 Requirements
 
-## 10. .gitignore (Recommended)
+- Python 3.11+  
+- Groq API key  
+- Twilio WhatsApp Sandbox  
+- ngrok  
 
-.env  
-.venv/  
-__pycache__/  
-*.pyc  
-chat_history.db  
-*.db  
-.DS_Store  
+---
 
--------------------------------------------------------------
+## 🧹 Recommended `.gitignore`
 
-## 11. Troubleshooting
+```
+.env
+.venv/
+__pycache__/
+*.pyc
+chat_history.db
+*.db
+.DS_Store
+```
 
-Issue: python-dotenv error  
-- Ensure `.env` only contains valid lines
+---
 
-Issue: Server not receiving messages  
-- ngrok must be running  
-- Twilio webhook must match exact URL  
-- WhatsApp sandbox must be joined  
+## 🛠 Troubleshooting
 
-Issue: Wrong model or API  
-- Ensure `MODEL_NAME=llama-3.1-8b-instant`  
-- Groq key must be valid  
+### ❌ python-dotenv Error  
+✔ Ensure `.env` only contains valid key-value pairs.
 
--------------------------------------------------------------
+### ❌ Webhook Not Receiving Messages  
+✔ ngrok must be running  
+✔ Twilio webhook URL must match  
+✔ WhatsApp sandbox must be joined  
 
-## Author
-Umer Iqbal  
-WhatsApp AI Executive Assistant – Internship Project
+### ❌ Model Issues  
+✔ MODEL_NAME must be `llama-3.1-8b-instant`  
+✔ Groq API key must be valid  
 
--------------------------------------------------------------
+---
 
-## License
+## 🧑‍💻 Author  
+### **Muhammad Umer Iqbal — AI Engineer**
+
+<p align="left">
+  <a href="https://github.com/Umer-206">
+    <img src="https://img.shields.io/badge/GitHub-000?logo=github&logoColor=white" />
+  </a>
+  <a href="https://www.linkedin.com/in/muhammad-umer-iqbal-b73768185">
+    <img src="https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white" />
+  </a>
+  <a href="mailto:umer.mhtecnologies@gmail.com">
+    <img src="https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white" />
+  </a>
+</p>
+
+---
+
+## 📄 License  
 MIT License
